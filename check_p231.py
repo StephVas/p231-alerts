@@ -33,4 +33,4 @@ def main():
 try:
     main()
 except Exception as e:
-    print("Check failed:", e, file=sys.stderr)
+    sys.exit(f"Check failed: {e}")
