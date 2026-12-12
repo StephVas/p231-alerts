@@ -14,15 +14,22 @@ HISTORY = {"survey": 0, "activeTab": 1,
 
 
 def fetch():
-    cookie = urllib.parse.quote(json.dumps(HISTORY, separators=(",", ":")))
-    r = requests.get(
-        URL,
-        cookies={"tf_history": cookie},
-        headers={"User-Agent": "pump231-notifier (personal use)"},
-        timeout=30,
-    )
-    r.raise_for_status()
-    return r.text
+    raw = json.dumps(HISTORY, separators=(",", ":"))
+    variants = {"encoded": urllib.parse.quote(raw), "raw": raw}
+    html = ""
+    for name, value in variants.items():
+        s = requests.Session()
+        s.headers["User-Agent"] = "pump231-notifier (personal use)"
+        s.get("https://calls.stoehr.ca/index.php", timeout=30)
+        s.cookies.set("tf_history", value, domain="calls.stoehr.ca", path="/")
+        r = s.get(URL, timeout=30,
+                  headers={"Referer": "https://calls.stoehr.ca/index.php"})
+        html = r.text
+        print(name, r.status_code, r.url, len(html), html.count("row-data"))
+        if "row-data" in html:
+            return html
+    print(html[:500])
+    return html
 
 
 def parse(html):
