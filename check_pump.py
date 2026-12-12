@@ -14,22 +14,23 @@ HISTORY = {"survey": 0, "activeTab": 1,
 
 
 def fetch():
+    ua = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) "
+          "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 "
+          "Mobile/15E148 Safari/604.1")
     raw = json.dumps(HISTORY, separators=(",", ":"))
-    variants = {"encoded": urllib.parse.quote(raw), "raw": raw}
-    html = ""
-    for name, value in variants.items():
-        s = requests.Session()
-        s.headers["User-Agent"] = "pump231-notifier (personal use)"
-        s.get("https://calls.stoehr.ca/index.php", timeout=30)
-        s.cookies.set("tf_history", value, domain="calls.stoehr.ca", path="/")
-        r = s.get(URL, timeout=30,
-                  headers={"Referer": "https://calls.stoehr.ca/index.php"})
-        html = r.text
-        print(name, r.status_code, r.url, len(html), html.count("row-data"))
-        if "row-data" in html:
-            return html
-    print(html[:500])
-    return html
+    s = requests.Session()
+    s.headers.update({"User-Agent": ua,
+                      "Accept": "text/html,application/xhtml+xml",
+                      "Accept-Language": "en-CA,en;q=0.9"})
+    s.get("https://calls.stoehr.ca/index.php", timeout=30)
+    s.cookies.set("tf_history", urllib.parse.quote(raw),
+                  domain="calls.stoehr.ca", path="/")
+    r = s.get(URL, timeout=30, allow_redirects=False,
+              headers={"Referer": "https://calls.stoehr.ca/index.php"})
+    print("status", r.status_code, "location", r.headers.get("Location"))
+    print("cookies", list(s.cookies.keys()))
+    print("bytes", len(r.text), "rows", r.text.count("row-data"))
+    return "" if 300 <= r.status_code < 400 else r.text
 
 
 def parse(html):
@@ -39,7 +40,6 @@ def parse(html):
         if "ms-2" in (el.get("class") or []):
             date = el.get_text(" ", strip=True)
         else:
-            # d-lg-none cells = one copy of the row (page has mobile + desktop copies)
             cells = [d.get_text(strip=True) for d in el.select("div.d-lg-none")]
             if len(cells) >= 2:
                 calls.append({"date": date, "time": cells[0], "app": cells[1]})
@@ -59,7 +59,6 @@ def notify(call):
 def main():
     calls = parse(fetch())
     if not calls:
-        # Cookie rejected, redirect to home page, or site layout changed.
         sys.exit("No incident rows found - cookie or page layout may have changed")
 
     mine = [c for c in calls if c["app"] == APPARATUS]
@@ -72,7 +71,7 @@ def main():
     first_run = not os.path.exists(STATE)
     seen = [] if first_run else json.load(open(STATE))
 
-    for c in reversed(mine):  # oldest first
+    for c in reversed(mine):
         if key(c) not in seen:
             if not first_run:
                 notify(c)
