@@ -88,6 +88,10 @@ def parse_when(text, date_text=""):
     return t
 
 
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
 def call(src, key, when, kind="", where="", units=""):
     return {"src": src, "key": key, "when": when,
             "type": kind, "where": where, "units": units}
@@ -140,8 +144,16 @@ def gtaupdate():
         kind = head[0]
         where = head[1] if len(head) > 1 else ""
         units = re.split(r"\s+-\s+Upd", parts[1])[0] if len(parts) > 1 else ""
-        out.append(call("gtaupdate.com", f"gta|{time_cell}|{where or kind}",
-                        today_at(time_cell), kind, where, units))
+        when = today_at(time_cell)
+        md = re.search(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\b",
+                       time_cell, re.I)
+        if md and when:  # older calls are shown as "Dec. 11 8:11 pm"
+            month = MONTHS.index(md.group(1)[:3].title()) + 1
+            year = NOW.year - (1 if month > NOW.month else 0)
+            when = when.replace(year=year, month=month, day=int(md.group(2)))
+        stamp = when.strftime("%Y-%m-%d %H:%M") if when else time_cell
+        out.append(call("gtaupdate.com", f"gta|{stamp}|{where or kind}",
+                        when, kind, where, units))
     return out
 
 
