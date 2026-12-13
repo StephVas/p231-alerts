@@ -1,0 +1,60 @@
+{
+"seen": [
+{
+"key": "F26197223",
+"when": null
+},
+{
+"key": "F26197333",
+"when": null
+},
+{
+"key": "F26197337",
+"when": null
+},
+{
+"key": "F26197511",
+"when": null
+},
+{
+"key": "F26197813",
+"when": null
+},
+{
+"key": "F26198082",
+"when": null
+},
+{
+"key": "F26198091",
+"when": null
+},
+{
+"key": "F26198615",
+"when": null
+},
+{
+"key": "F26198698",
+"when": null
+},
+{
+"key": "gta|Dec. 11 8:11 pm|LAWRENCE AVENUE BETWEEN 3950 LAWRENCE AVE E & 3967 LAWRENCE AVE E",
+"when": "2026-12-11T20:11:00-05:00"
+},
+{
+"key": "gta|1:45 pm|GREENBRAE CRCT BETWEEN SEDGEMOUNT DRIVE & WW W ABBEVILLE S SIX NATIONS",
+"when": "2026-12-12T13:45:00-05:00"
+},
+{
+"key": "gta|3:07 pm|VEHICLE - PERSONAL INJURY HIGHWAY",
+"when": "2026-12-12T15:07:00-05:00"
+},
+{
+"key": "gta|5:43 pm|CORPORATE DRIVE / PROGRESS AVENUE",
+"when": "2026-12-12T17:43:00-05:00"
+}
+],
+"primed": [
+"toronto.ca",
+"gtaupdate.com"
+]
+}
