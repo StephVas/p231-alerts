@@ -5,7 +5,7 @@ Checks several sources, sends one alert per call to ntfy and to GitHub
 already reported. One broken source never stops the others.
 """
 import json, os, re, sys, urllib.parse
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
 
@@ -26,6 +26,21 @@ OLD_STATE = "seen.txt"           # event numbers from the old check_p231.py
 SAME_CALL = timedelta(minutes=10)  # two reports this close together = one call
 MAX_AGE = timedelta(minutes=90)    # never alert for calls older than this
 NOW = datetime.now(TZ)
+
+# ---------- shift schedule ----------
+# Alerts only go out during Platoon A shifts (24 h, 6 am to 6 am).
+# The pattern repeats every 28 days; these are the shift days within one
+# cycle, counted from Jan 2 2026, which matches the 2026 Ops calendar.
+# Set ONLY_ON_SHIFT = False to get alerts every day.
+ONLY_ON_SHIFT = True
+SHIFT_ANCHOR = date(2026, 1, 2)
+SHIFT_DAYS = {0, 2, 5, 8, 11, 17, 20}
+SHIFT_START_HOUR = 6
+
+
+def on_shift(when):
+    shift_day = (when - timedelta(hours=SHIFT_START_HOUR)).date()
+    return (shift_day - SHIFT_ANCHOR).days % 28 in SHIFT_DAYS
 
 UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) "
       "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 "
@@ -245,6 +260,8 @@ def main():
         alert(call("test", "test", NOW, "TEST ALERT", "This is only a test", UNIT))
         return
 
+    if ONLY_ON_SHIFT:
+        print("On shift now" if on_shift(NOW) else "Off shift now - calls are recorded but not alerted")
     st = load_state()
     seen = st["seen"]
     working = 0
@@ -271,6 +288,9 @@ def main():
                 for e in seen)
             seen.append(entry)
             if first_time or too_old or dup:
+                continue
+            if ONLY_ON_SHIFT and not on_shift(c["when"] or NOW):
+                print("Off shift, not alerting:", describe(c).replace("\n", " | "))
                 continue
             alert(c)
 
