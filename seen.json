@@ -379,6 +379,14 @@
 {
 "key": "gta|2026-12-17 00:57|KINGSTON ROAD BETWEEN PAYZAC AVENUE & GALLOWAY ROAD",
 "when": "2026-12-17T00:57:00-05:00"
+},
+{
+"key": "F26201144",
+"when": "2026-12-17T03:29:14-05:00"
+},
+{
+"key": "gta|2026-12-17 03:29|KINGSTON ROAD / PAYZAC AVENUE [Active]",
+"when": "2026-12-17T03:29:00-05:00"
 }
 ],
 "primed": [
