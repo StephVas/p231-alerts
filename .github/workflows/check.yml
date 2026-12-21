@@ -23,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -37,4 +39,26 @@ jobs:
           git config user.name "pump-bot"
           git config user.email "pump-bot@users.noreply.github.com"
           git add seen.json || true
-          git diff --cached --quiet || (git commit -m "update state" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "update state"
+          for i in 1 2 3; do
+            git push && exit 0
+            # Another run saved first: combine both lists of seen calls.
+            cp seen.json /tmp/mine.json
+            git fetch origin main && git reset --hard origin/main
+            python - <<'PY'
+          import json, os
+          a = json.load(open("/tmp/mine.json"))
+          b = json.load(open("seen.json")) if os.path.exists("seen.json") else {"seen": [], "primed": []}
+          keys, seen = set(), []
+          for e in b.get("seen", []) + a.get("seen", []):
+              if e["key"] not in keys:
+                  keys.add(e["key"]); seen.append(e)
+          primed = sorted(set(a.get("primed", [])) | set(b.get("primed", [])))
+          json.dump({"seen": seen[-500:], "primed": primed}, open("seen.json", "w"), indent=0)
+          PY
+            git add seen.json
+            git diff --cached --quiet && exit 0
+            git commit -m "update state"
+          done
+          exit 1
