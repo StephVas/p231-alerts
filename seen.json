@@ -1071,6 +1071,14 @@
 {
 "key": "gta|2026-12-25 23:37|ELLESMERE ROAD BETWEEN MARKHAM ROAD & GANDER DRIVE",
 "when": "2026-12-25T23:37:00-05:00"
+},
+{
+"key": "F26206384",
+"when": "2026-12-26T13:44:42-05:00"
+},
+{
+"key": "gta|2026-12-26 13:44|EGLINTON AVENUE AT CEDAR DRIVE [Active]",
+"when": "2026-12-26T13:44:00-05:00"
 }
 ],
 "primed": [
