@@ -1175,6 +1175,14 @@
 {
 "key": "F26207041",
 "when": "2026-12-27T20:23:18-05:00"
+},
+{
+"key": "gta|2026-12-27 20:21|LAWRENCE AVENUE BETWEEN 3950 LAWRENCE AVE E & 3967 LAWRENCE AVE E",
+"when": "2026-12-27T20:21:00-05:00"
+},
+{
+"key": "gta|2026-12-27 20:23|VEHICLE FIRE - HIGHWAY [Active]",
+"when": "2026-12-27T20:23:00-05:00"
 }
 ],
 "primed": [
