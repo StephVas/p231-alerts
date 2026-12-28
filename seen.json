@@ -1183,6 +1183,10 @@
 {
 "key": "gta|2026-12-27 20:23|VEHICLE FIRE - HIGHWAY [Active]",
 "when": "2026-12-27T20:23:00-05:00"
+},
+{
+"key": "gta|2026-12-27 20:23|VEHICLE FIRE - HIGHWAY",
+"when": "2026-12-27T20:23:00-05:00"
 }
 ],
 "primed": [
