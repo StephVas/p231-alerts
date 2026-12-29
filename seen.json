@@ -1283,6 +1283,10 @@
 {
 "key": "gta|2026-12-29 00:03|PROGRESS AVENUE BETWEEN ORCHID PLACE DRIVE & SHEPPARD AVE E",
 "when": "2026-12-29T00:03:00-05:00"
+},
+{
+"key": "F26207816",
+"when": "2026-12-29T11:10:03-05:00"
 }
 ],
 "primed": [
