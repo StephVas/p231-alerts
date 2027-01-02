@@ -1471,6 +1471,10 @@
 {
 "key": "F27000614",
 "when": "2027-01-02T00:06:43-05:00"
+},
+{
+"key": "gta|2027-01-02 00:06|KINGSTON ROAD BETWEEN GALLOWAY ROAD & 4315 KINGSTON ROAD [Active]",
+"when": "2027-01-02T00:06:00-05:00"
 }
 ],
 "primed": [
